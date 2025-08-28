@@ -1,0 +1,110 @@
+<html>
+<head>
+    <title>my webGL</title>
+    <style>
+        body{
+            margin:0;
+            overflow-y: scroll;
+            height: 200vh;
+            background-color: #111;
+            color:aliceblue;
+        }
+        #popup{
+            position: absolute;
+            top: 90%; /* keep it far down so text appears on scroll */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color:aqua;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .code{
+            position: absolute; /* absolute so it doesn't push cube */
+            top: 120%; /* far below cube initially */
+            left: 50%;
+            transform: translateX(-50%);
+            margin:0px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            color:aqua;
+        }
+        .navthing{
+            display: flex;
+            list-style-type:none;
+            gap:130px;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+        }
+        a{
+            text-decoration: none;
+            color:aqua;
+        }
+        nav{
+            border:2px solid black;
+            padding:2px 5px;
+        }
+        #par{
+            font-family:'Times New Roman', Times, serif;
+            font-size: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="popup">i'm Quintin Goldberg</h2>
+    <div class="code">
+        <nav>
+            <ul class="navthing">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <p id="par">welcome to my website</p><hr><br><br>
+        <p>I'm a 3d Artist And a Front-End Developer And I Code For Fun</p>
+    </div>
+
+    <script type="module"> 
+        import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js";
+
+        const scene= new THREE.Scene();
+        const camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+        camera.position.z=5;
+
+        const renderer=new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const geometry=new THREE.BoxGeometry();
+        const material=new THREE.MeshNormalMaterial();
+        const cube=new THREE.Mesh(geometry,material);
+        scene.add(cube);
+
+        function animate(){
+            requestAnimationFrame(animate);
+            renderer.render(scene,camera);
+        }
+        animate();
+
+        window.addEventListener("scroll",()=>{
+            const scrollY=window.scrollY;
+            cube.rotation.x+=0.05;
+            cube.rotation.y+=0.05;
+
+            const popupt=document.getElementById("popup");
+            const codediv=document.querySelector(".code");
+
+            if(scrollY > 200){
+                popupt.style.opacity=1;
+                codediv.style.opacity=1;
+            }
+            else{
+                popupt.style.opacity=0;
+                codediv.style.opacity=0;
+            }
+        });
+    </script>
+</body>
+</html>
